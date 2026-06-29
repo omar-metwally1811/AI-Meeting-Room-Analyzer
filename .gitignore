@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Environment / secrets
+.env
+.env.*
+
+# Model weights (large files — download separately)
+*.pt
+*.pth
+*.onnx
+models/
+
+# Outputs
+outputs/
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.webp
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
