@@ -21,7 +21,10 @@ from pathlib import Path
 from typing import Optional
 import json
 
-import anthropic
+try:
+    import anthropic
+except ImportError:  # optional: VLM analysis is skipped without it
+    anthropic = None
 
 
 @dataclass
@@ -101,6 +104,11 @@ class VLMAnalyzer:
         self._api_key = os.environ.get("ANTHROPIC_API_KEY", "")
 
     def analyze(self, image_path: str) -> VLMAnalysis:
+        if anthropic is None:
+            return VLMAnalysis(
+                available=False,
+                error="anthropic package not installed — VLM analysis skipped.",
+            )
         if not self._api_key:
             return VLMAnalysis(
                 available=False,
@@ -138,7 +146,7 @@ class VLMAnalyzer:
                 ],
             )
 
-            raw_text = response.content[0].text.strip()
+            raw_text = next(b.text for b in response.content if b.type == "text").strip()
             # Strip markdown code fences if the model includes them despite instructions
             if raw_text.startswith("```"):
                 raw_text = raw_text.split("```")[1]

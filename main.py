@@ -3,7 +3,7 @@ main.py — Command-line entry point for AI Meeting Room Analyzer.
 
 Usage:
     python main.py --image path/to/room.jpg
-    python main.py --image path/to/room.jpg --output reports/my_report.pdf --no-ui
+    python main.py --image path/to/room.jpg --output reports/my_report.pdf --no-verbose
 """
 
 import argparse
